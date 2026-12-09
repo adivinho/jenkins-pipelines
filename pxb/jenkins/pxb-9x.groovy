@@ -957,27 +957,21 @@ pipeline {
         success {
             slackNotify("#releases-ci", "#00FF00", "[${JOB_NAME}]: build has been finished successfully for ${BRANCH} - [${BUILD_URL}]")
             unstash 'uploadPath'
-            script {
-                if (env.FIPSMODE == 'YES') {
-                    currentBuild.description = "PRO -> Built on ${BRANCH}; path to packages: [${COMPONENT}/${AWS_STASH_PATH}]"
-                } else {
-                    currentBuild.description = "Built on ${BRANCH}; path to packages: [${COMPONENT}/${AWS_STASH_PATH}]"
-                }
-            }
             deleteDir()
         }
         failure {
            // slackNotify("", "#FF0000", "[${JOB_NAME}]: build failed for ${BRANCH} - [${BUILD_URL}]")
-            script {
-                if (env.FIPSMODE == 'YES') {
-                    currentBuild.description = "PRO -> Built on ${BRANCH}; path to packages: [${COMPONENT}/${AWS_STASH_PATH}]"
-                } else {
-                    currentBuild.description = "Built on ${BRANCH}; path to packages: [${COMPONENT}/${AWS_STASH_PATH}]"
-                }
-            }
             deleteDir()
         }
         always {
+            // Build description for every result (success, failure, unstable, aborted)
+            script {
+                def description = (env.FIPSMODE == 'YES' ? 'PRO -> ' : '') + "Built on ${BRANCH}"
+                if (AWS_STASH_PATH) {
+                    description += "; path to packages: [${COMPONENT}/${AWS_STASH_PATH}]"
+                }
+                currentBuild.description = description
+            }
             sh '''
                 sudo rm -rf ./*
             '''
