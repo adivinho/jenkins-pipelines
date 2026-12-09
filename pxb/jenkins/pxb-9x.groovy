@@ -87,7 +87,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 if (env.FIPSMODE == 'YES') {
                     echo "The step is skipped"
                 } else {
@@ -133,7 +133,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "srpm/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -175,7 +175,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "srpm/", AWS_STASH_PATH)
                 buildStage("amazonlinux:2023", "--build_rpm=1 --enable_fipsmode=1")
@@ -213,7 +213,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "srpm/", AWS_STASH_PATH)
                 buildStage("oraclelinux:10", "--build_rpm=1 --enable_fipsmode=1")
@@ -251,7 +251,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_deb/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -293,7 +293,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_deb/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -339,7 +339,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_deb/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -385,7 +385,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_deb/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -431,7 +431,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_deb/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -477,7 +477,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 if (env.FIPSMODE == 'YES') {
                     echo "The step is skipped"
                 } else {
@@ -500,7 +500,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_tarball/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -523,7 +523,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_tarball/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -544,7 +544,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_tarball/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -567,7 +567,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_tarball/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -590,7 +590,7 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 echo 'Skipped: not in BUILD_STAGES filter'
                 return
             }
-            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64') {
+            node(params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb') {
                 cleanUpWS()
                 popArtifactFolder(params.CLOUD, "source_tarball/", AWS_STASH_PATH)
                 if (env.FIPSMODE == 'YES') {
@@ -783,7 +783,7 @@ pipeline {
     stages {
         stage('Create PXB source tarball') {
             agent {
-               label params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64'
+               label params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb'
             }
             steps {
                 // slackNotify("", "#00FF00", "[${JOB_NAME}]: starting build for ${BRANCH} - [${BUILD_URL}]")
@@ -820,7 +820,7 @@ pipeline {
             parallel {
                 stage('Build PXB generic source rpm') {
                     agent {
-                        label params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64'
+                        label params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb'
                     }
                     steps {
                         cleanUpWS()
@@ -839,7 +839,7 @@ pipeline {
                 }
                 stage('Build PXB generic source deb') {
                     agent {
-                        label params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'min-focal-x64'
+                        label params.CLOUD == 'Hetzner' ? 'deb12-x64' : 'docker-32gb'
                     }
                     steps {
                         cleanUpWS()
