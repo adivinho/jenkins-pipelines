@@ -381,8 +381,11 @@ stage('Check by trivy') {
 
                 def versionMap = [:]
                 mysqlVersion.split('\n').each { line ->
-                    def (key, value) = line.tokenize('=')
-                    versionMap[key.trim()] = value.trim().replaceAll('"', '')
+                    // split on the first '=' only; a key can have an empty value (e.g. MYSQL_VERSION_UPDATE=)
+                    def parts = line.split('=', 2)
+                    if (parts.length == 2 && parts[0].trim()) {
+                        versionMap[parts[0].trim()] = parts[1].trim().replaceAll('"', '')
+                    }
                 }
 
                 def MYSQL_VERSION_MAJOR = versionMap['MYSQL_VERSION_MAJOR']
