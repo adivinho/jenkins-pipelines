@@ -59,6 +59,8 @@ void buildStage(String DOCKER_OS, String STAGE_PARAM) {
             mkdir -p test
             wget --header="Authorization: token ${TOKEN}" --header="Accept: application/vnd.github.v3.raw" -O ps_builder.sh \$(echo ${GIT_REPO} | sed -re 's|github.com|api.github.com/repos|; s|\\.git\$||')/contents/build-ps/percona-server-5.7_builder.sh?ref=${BRANCH}
             sed -i "s|git clone \\\"\\\$REPO\\\"|git clone \$(echo ${GIT_REPO}| sed -re 's|github.com|${TOKEN}@github.com|') percona-server|g" ps_builder.sh
+            # vault.centos.org redirects http:// to https:// (301) and yum fails on the SCLo repos: use https:// for the CentOS 7 vault
+            sed -i 's|baseurl=http://vault.centos.org|baseurl=https://vault.centos.org|g' ps_builder.sh
             pwd -P
             export build_dir=\$(pwd -P)
             set -o xtrace

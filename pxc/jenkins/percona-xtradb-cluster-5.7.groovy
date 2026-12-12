@@ -29,6 +29,8 @@ void buildStage(String DOCKER_OS, String STAGE_PARAM) {
             wget --header="Authorization: token ${TOKEN}" --header="Accept: application/vnd.github.v3.raw" -O pxc_57_builder.sh \$(echo ${GIT_REPO} | sed -re 's|github.com|api.github.com/repos|; s|\\.git\$||')/contents/build-ps/pxc_57_builder.sh?ref=${GIT_BRANCH}
             sed -i "s|git clone --depth 1 --branch \\\$BRANCH \\\"\\\$REPO\\\"|git clone \$(echo ${GIT_REPO}| sed -re 's|github.com|${TOKEN}@github.com|') percona-xtradb-cluster|g" pxc_57_builder.sh
             grep "git clone" pxc_57_builder.sh
+            # vault.centos.org redirects http:// to https:// (301) and yum fails on the SCLo repos: use https:// for the CentOS 7 vault
+            sed -i 's|baseurl=http://vault.centos.org|baseurl=https://vault.centos.org|g' pxc_57_builder.sh
             export build_dir=\$(pwd -P)
             docker run -u root -v \${build_dir}:\${build_dir} ${DOCKER_OS} sh -c "
                 set -o xtrace
