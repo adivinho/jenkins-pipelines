@@ -115,7 +115,7 @@ parameters {
             description: 'Set if required to build for noble OS',
             name: 'BUILD_NOBLE')
         choice(
-            choices: 'laboratory\ntesting\nexperimental\nrelease',
+            choices: 'testing\nexperimental\nlaboratory',
             description: 'Repo component to push packages to',
             name: 'COMPONENT')
     }

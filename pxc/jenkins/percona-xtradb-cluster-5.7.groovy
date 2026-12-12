@@ -61,15 +61,15 @@ pipeline {
             description: 'URL for percona-xtradb-cluster repository',
             name: 'GIT_REPO')
         string(
-            defaultValue: 'release-5.7.44.13',
+            defaultValue: 'release-5.7.44.15',
             description: 'Tag/Branch for percona-xtradb-cluster repository',
             name: 'GIT_BRANCH')
         string(
-            defaultValue: '13',
+            defaultValue: '15',
             description: 'RPM release value',
             name: 'RPM_RELEASE')
         string(
-            defaultValue: '13',
+            defaultValue: '15',
             description: 'DEB release value',
             name: 'DEB_RELEASE')
         string(
@@ -77,7 +77,7 @@ pipeline {
             description: 'XB Version value',
             name: 'XB_VERSION')
         string(
-            defaultValue: '13',
+            defaultValue: '15',
             description: 'BIN release value',
             name: 'BIN_RELEASE')
         string(
