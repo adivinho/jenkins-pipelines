@@ -11,21 +11,25 @@ void installCli(String PLATFORM) {
             if [ -d aws ]; then
                 rm -rf aws
             fi
+            # Install only the tools that are missing: on Amazon Linux 2023 (docker-32gb)
+            # curl-minimal provides curl, and installing the curl package conflicts with it
+            PKGS=""
+            for tool in wget curl unzip; do
+                command -v \${tool} > /dev/null 2>&1 || PKGS="\${PKGS} \${tool}"
+            done
             # Detect the package manager of the agent itself: on AWS the build steps run
             # on docker-32gb agents, whose OS does not match the target platform (PLATFORM)
-            if command -v apt-get > /dev/null 2>&1; then
-                sudo apt-get update
-                sudo apt-get -y install wget curl unzip
-            elif command -v yum > /dev/null 2>&1; then
-                export RHVER=\$(rpm --eval %rhel)
-                if [ \${RHVER} = "7" ]; then
-                    sudo sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-* || true
-                    sudo sed -i 's|#\\s*baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-* || true
-                    if [ -e "/etc/yum.repos.d/CentOS-SCLo-scl.repo" ]; then
-                        cat /etc/yum.repos.d/CentOS-SCLo-scl.repo
+            if [ -n "\${PKGS}" ]; then
+                if command -v apt-get > /dev/null 2>&1; then
+                    sudo apt-get update
+                    sudo apt-get -y install \${PKGS}
+                elif command -v yum > /dev/null 2>&1; then
+                    if [ "\$(rpm --eval %rhel)" = "7" ]; then
+                        sudo sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-* || true
+                        sudo sed -i 's|#\\s*baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-* || true
                     fi
+                    sudo yum -y install \${PKGS}
                 fi
-                sudo yum -y install wget curl unzip
             fi
             curl https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o awscliv2.zip
             unzip awscliv2.zip
