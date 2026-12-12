@@ -74,6 +74,31 @@ boolean shouldRunStage(String stageName) {
     return !requested || requested.contains(stageName)
 }
 
+// Build steps of 'Build PXB RPMs/DEBs/Binary tarballs' grouped by what they produce
+@Field List<String> RPM_STAGES = [
+    'Oracle Linux 8', 'Oracle Linux 8 ARM', 'Oracle Linux 9', 'Oracle Linux 9 ARM',
+    'Oracle Linux 10', 'Oracle Linux 10 ARM', 'Amazon Linux 2023', 'Amazon Linux 2023 ARM'
+]
+@Field List<String> DEB_STAGES = [
+    'Ubuntu Jammy(22.04)', 'Ubuntu Jammy(22.04) ARM',
+    'Ubuntu Noble(24.04)', 'Ubuntu Noble(24.04) ARM',
+    'Ubuntu Resolute(26.04)', 'Ubuntu Resolute(26.04) ARM',
+    'Debian Bullseye(11)', 'Debian Bullseye(11) ARM',
+    'Debian Bookworm(12)', 'Debian Bookworm(12) ARM',
+    'Debian Trixie(13)', 'Debian Trixie(13) ARM'
+]
+@Field List<String> TARBALL_STAGES = [
+    'Oracle Linux 8 tarball', 'Oracle Linux 9 tarball',
+    'Ubuntu Focal(20.04) tarball', 'Ubuntu Jammy(22.04) tarball', 'Ubuntu Noble(24.04) tarball',
+    'Debian Bullseye(11) tarball', 'Debian Bookworm(12) tarball'
+]
+
+// True if BUILD_STAGES is empty (all steps run) or selects at least one of the given steps
+boolean anyStageRequested(List<String> stages) {
+    def requested = requestedBuildStages()
+    return !requested || requested.any { stages.contains(it) }
+}
+
 // Parallel steps of the stage 'Build PXB RPMs/DEBs/Binary tarballs'.
 // They are created here, outside of the declarative pipeline block, to keep that block
 // below the JVM method size limit ("Method too large").
@@ -95,7 +120,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("oraclelinux:8", "--build_rpm=1")
 
                     pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                    uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
                 }
             }
         }
@@ -116,7 +140,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("oraclelinux:8", "--build_rpm=1")
 
                     pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                    uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
                 }
             }
         }
@@ -138,7 +161,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
             }
         }
     }
@@ -159,7 +181,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
             }
         }
     }
@@ -180,7 +201,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
             }
         }
     }
@@ -201,7 +221,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
             }
         }
     }
@@ -218,7 +237,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 buildStage("amazonlinux:2023", "--build_rpm=1")
 
                 pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
             }
         }
     }
@@ -235,7 +253,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 buildStage("amazonlinux:2023", "--build_rpm=1")
 
                 pushArtifactFolder(params.CLOUD, "rpm/", AWS_STASH_PATH)
-                uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
             }
         }
     }
@@ -256,7 +273,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -277,7 +293,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -298,7 +313,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -319,7 +333,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -340,7 +353,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -361,7 +373,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -381,7 +392,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:bullseye", "--build_deb=1")
 
                     pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                    uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
                 }
             }
         }
@@ -402,7 +412,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:bullseye", "--build_deb=1")
 
                     pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                    uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
                 }
             }
         }
@@ -423,7 +432,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:bookworm", "--build_deb=1")
                 }
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -443,7 +451,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:bookworm", "--build_deb=1")
                 }
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -463,7 +470,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:trixie", "--build_deb=1")
                 }
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -483,7 +489,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:trixie", "--build_deb=1")
                 }
                 pushArtifactFolder(params.CLOUD, "deb/", AWS_STASH_PATH)
-                uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
             }
         }
     }
@@ -503,7 +508,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("oraclelinux:8", "--build_tarball=1")
 
                     pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                    uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
                 }
             }
         }
@@ -525,7 +529,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
             }
         }
     }
@@ -545,7 +548,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("ubuntu:focal", "--build_tarball=1")
 
                     pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                    uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
                 }
             }
         }
@@ -567,7 +569,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
             }
         }
     }
@@ -588,7 +589,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
             }
         }
     }
@@ -608,7 +608,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                     buildStage("debian:bullseye", "--build_tarball=1")
 
                     pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                    uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
                 }
             }
         }
@@ -630,7 +629,6 @@ def buildPxbPackagesStages(String AWS_STASH_PATH) {
                 }
 
                 pushArtifactFolder(params.CLOUD, "test/tarball/", AWS_STASH_PATH)
-                uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
             }
         }
     }
@@ -888,36 +886,38 @@ pipeline {
             }
         }
 
+        stage('Upload packages and tarballs from S3') {
+            steps {
+                script {
+                    if (anyStageRequested(RPM_STAGES)) {
+                        uploadRPMfromAWS(params.CLOUD, "rpm/", AWS_STASH_PATH)
+                    }
+                    if (anyStageRequested(DEB_STAGES)) {
+                        uploadDEBfromAWS(params.CLOUD, "deb/", AWS_STASH_PATH)
+                    }
+                    if (anyStageRequested(TARBALL_STAGES)) {
+                        uploadTarballfromAWS(params.CLOUD, "test/tarball/", AWS_STASH_PATH, 'binary')
+                    }
+                }
+            }
+        }
         stage('Sign packages') {
             steps {
                 script {
-                    def rpmStages = [
-                        'Oracle Linux 8', 'Oracle Linux 8 ARM', 'Oracle Linux 9', 'Oracle Linux 9 ARM',
-                        'Oracle Linux 10', 'Oracle Linux 10 ARM', 'Amazon Linux 2023', 'Amazon Linux 2023 ARM'
-                    ]
-                    def requested = requestedBuildStages()
-                    // Sign RPMs only if at least one RPM build step was run
-                    def rpmBuilt = !requested || requested.any { rpmStages.contains(it) }
-                    if (rpmBuilt) {
+                    // Sign only the package types that were built
+                    if (anyStageRequested(RPM_STAGES)) {
                         signRPM()
                     }
-                    def debStages = [
-                        'Ubuntu Jammy(22.04)', 'Ubuntu Jammy(22.04) ARM',
-                        'Ubuntu Noble(24.04)', 'Ubuntu Noble(24.04) ARM',
-                        'Ubuntu Resolute(26.04)', 'Ubuntu Resolute(26.04) ARM',
-                        'Debian Bullseye(11)', 'Debian Bullseye(11) ARM',
-                        'Debian Bookworm(12)', 'Debian Bookworm(12) ARM',
-                        'Debian Trixie(13)', 'Debian Trixie(13) ARM'
-                    ]
-                    // Sign DEBs only if at least one DEB build step was run
-                    def debBuilt = !requested || requested.any { debStages.contains(it) }
-                    if (debBuilt) {
+                    if (anyStageRequested(DEB_STAGES)) {
                         signDEB()
                     }
                 }
             }
         }
         stage('Push Tarballs to TESTING download area') {
+            when {
+                expression { anyStageRequested(TARBALL_STAGES) }
+            }
             steps {
                 script {
                     try {
