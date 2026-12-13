@@ -415,6 +415,11 @@ pipeline {
     }
     environment {
         INSTALL_MYSQL_SHELL = "${params.install_mysql_shell ?: 'no'}"
+        // TokuDB/TokuBackup sources: fixed values, not shown on the job parameter list
+        PERCONAFT_REPO    = '0'
+        PERCONAFT_BRANCH  = 'Percona-Server-8.0.27-18'
+        TOKUBACKUP_REPO   = '0'
+        TOKUBACKUP_BRANCH = 'Percona-Server-8.0.27-18'
     }
 parameters {
     choice(
@@ -429,10 +434,6 @@ parameters {
             choices: 'OFF\nON',
             description: 'The TokuDB storage is no longer supported since 8.0.28',
             name: 'BUILD_TOKUDB_TOKUBACKUP')
-        string(defaultValue: '0', description: 'PerconaFT repository', name: 'PERCONAFT_REPO')
-        string(defaultValue: 'Percona-Server-8.0.27-18', description: 'Tag/Branch for PerconaFT repository', name: 'PERCONAFT_BRANCH')
-        string(defaultValue: '0', description: 'TokuBackup repository', name: 'TOKUBACKUP_REPO')
-        string(defaultValue: 'Percona-Server-8.0.27-18', description: 'Tag/Branch for TokuBackup repository', name: 'TOKUBACKUP_BRANCH')
         choice(
             choices: 'NO\nYES',
             description: 'Enable fipsmode',

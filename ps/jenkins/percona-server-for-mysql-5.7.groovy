@@ -99,6 +99,13 @@ pipeline {
     agent {
         label params.CLOUD == 'Hetzner' ? 'docker-x64-min' : 'docker'
     }
+    // TokuDB/TokuBackup sources: fixed values, not shown on the job parameter list
+    environment {
+        PERCONAFT_REPO    = '0'
+        PERCONAFT_BRANCH  = 'Percona-Server-5.7.32-35'
+        TOKUBACKUP_REPO   = '0'
+        TOKUBACKUP_BRANCH = 'Percona-Server-5.7.32-35'
+    }
 parameters {
     choice(
          choices: [ 'Hetzner','AWS' ],
@@ -106,10 +113,6 @@ parameters {
          name: 'CLOUD' )
         string(defaultValue: 'https://github.com/percona/percona-server-private.git', description: 'github repository for build', name: 'GIT_REPO')
         string(defaultValue: 'release-5.7.44-52', description: 'Tag/Branch for percona-server repository', name: 'BRANCH')
-        string(defaultValue: '0', description: 'PerconaFT repository', name: 'PERCONAFT_REPO')
-        string(defaultValue: 'Percona-Server-5.7.32-35', description: 'Tag/Branch for PerconaFT repository', name: 'PERCONAFT_BRANCH')
-        string(defaultValue: '0', description: 'TokuBackup repository', name: 'TOKUBACKUP_REPO')
-        string(defaultValue: 'Percona-Server-5.7.32-35', description: 'Tag/Branch for TokuBackup repository', name: 'TOKUBACKUP_BRANCH')
         string(defaultValue: '1', description: 'RPM version', name: 'RPM_RELEASE')
         string(defaultValue: '1', description: 'DEB version', name: 'DEB_RELEASE')
         choice(
