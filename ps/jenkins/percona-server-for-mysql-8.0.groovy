@@ -389,7 +389,7 @@ def install_repo = 'testing'
 def action_to_test = 'install'
 def check_warnings = 'yes'
 def install_mysql_shell = 'no'
-def BRANCH_NAME = env.BRANCH ?: "release-8.0.43-34"
+def BRANCH_NAME = env.BRANCH ?: "release-8.4.13-14"
 def PS_RELEASE = BRANCH_NAME.replaceAll("release-", "")
 def PS_VERSION_SHORT_KEY = PS_RELEASE.tokenize('.').take(2).join('.')
 def PS_VERSION_SHORT = "PS${PS_VERSION_SHORT_KEY.replace('.', '')}"
@@ -427,7 +427,7 @@ parameters {
          description: 'Cloud infra for build',
          name: 'CLOUD' )
         string(defaultValue: 'https://github.com/percona/percona-server.git', description: 'github repository for build', name: 'GIT_REPO')
-        string(defaultValue: 'release-8.0.43-34', description: 'Tag/Branch for percona-server repository', name: 'BRANCH')
+        string(defaultValue: 'release-8.4.13-14', description: 'Tag/Branch for percona-server repository', name: 'BRANCH')
         string(defaultValue: '1', description: 'RPM version', name: 'RPM_RELEASE')
         string(defaultValue: '1', description: 'DEB version', name: 'DEB_RELEASE')
         choice(
@@ -450,6 +450,8 @@ parameters {
             choices: '#releases-ci\n#releases',
             description: 'Channel for notifications',
             name: 'SLACKNOTIFY')
+        string(defaultValue: 'https://github.com/percona/percona-docker', description: 'Dockerfiles source repository', name: 'REPO_DOCKER')
+        string(defaultValue: 'main', description: 'Tag/Branch for the percona-docker repository', name: 'REPO_DOCKER_BRANCH')
         string(
             defaultValue: '',
             description: 'Comma-separated list of build stages to run (e.g. "Oracle Linux 9,Oracle Linux 9 ARM"). Leave empty to run all stages.',
@@ -714,6 +716,8 @@ parameters {
                           parameters: [
                               string(name: 'CLOUD', value: 'Hetzner'),
                               string(name: 'ORGANIZATION', value: 'perconalab'),
+                              string(name: 'REPO_DOCKER', value: "${REPO_DOCKER}"),
+                              string(name: 'REPO_DOCKER_BRANCH', value: "${REPO_DOCKER_BRANCH}"),
                               string(name: 'BRANCH', value: "${BRANCH}"),
                               string(name: 'RPM_RELEASE', value: '1'),
                               string(name: 'FIPSMODE', value: 'NO'),
