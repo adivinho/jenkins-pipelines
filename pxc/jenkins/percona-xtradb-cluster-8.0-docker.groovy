@@ -130,8 +130,9 @@ pipeline {
                         fetchMysqlVersion()
                         withCredentials([string(credentialsId: 'GITHUB_API_TOKEN', variable: 'TOKEN')]) {
                         sh '''
-                            PXC_RELEASE=$(echo ${GIT_BRANCH} | sed 's/release-//g')
-                            PXC_MAJOR_RELEASE=$(echo ${GIT_BRANCH} | sed "s/release-//g" | sed "s/\\.//g" | awk '{print substr($0, 0, 2)}')
+                            . ./MYSQL_VERSION
+                            PXC_RELEASE="${MYSQL_VERSION_MAJOR}.${MYSQL_VERSION_MINOR}.${MYSQL_VERSION_PATCH}${MYSQL_VERSION_EXTRA}"
+                            PXC_MAJOR_RELEASE="${MYSQL_VERSION_MAJOR}${MYSQL_VERSION_MINOR}"
                             sudo apt-get -y install apparmor
                             sudo aa-status
                             sudo systemctl stop apparmor
@@ -150,7 +151,6 @@ pipeline {
                             sudo apt-get install -y qemu-system binfmt-support qemu-user-static
                             sudo qemu-system-x86_64 --version
                             sudo docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-                            . ./MYSQL_VERSION
                             git clone $(echo ${REPO_DOCKER} | sed -e "s|https://github.com/|https://x-access-token:${TOKEN}@github.com/|")
                             cd percona-docker
                             git checkout ${REPO_DOCKER_BRANCH}
